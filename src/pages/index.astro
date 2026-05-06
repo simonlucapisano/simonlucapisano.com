@@ -1,73 +1,184 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Sidebar from '../components/Sidebar.astro';
 import Header from '../components/Header.astro';
 import Experience from '../components/Experience.astro';
 import Education from '../components/Education.astro';
-import Skills from '../components/Skills.astro';
 ---
 
 <Layout title="Simonluca Pisano - Professionista della Ristorazione">
-	<main class="container">
-		<Header />
-		
-		<div class="content-grid">
-			<div class="mobile-skills">
-				<Skills />
-			</div>
-			
-			<div class="column left-column">
-				<Experience />
-			</div>
-			<div class="column right-column">
-				<div class="desktop-skills">
-					<Skills />
-				</div>
-				<Education />
-			</div>
+	<div class="cv-layout">
+		<!-- Overlay per la versione mobile -->
+		<div id="mobile-overlay" class="overlay"></div>
+
+		<!-- Sidebar che su mobile diventa un menu a tendina -->
+		<div id="sidebar-wrapper" class="sidebar-container">
+			<button id="close-menu-btn" class="close-btn mobile-only" aria-label="Chiudi menu">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+			</button>
+			<Sidebar />
 		</div>
-	</main>
+		
+		<main class="main-content">
+			<!-- Bottone hamburger visibile solo su mobile -->
+			<button id="open-menu-btn" class="hamburger-btn mobile-only" aria-label="Apri menu">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+				<span class="hamburger-text">Info & Contatti</span>
+			</button>
+
+			<Header />
+			<Experience />
+			<Education />
+		</main>
+	</div>
 </Layout>
 
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const openBtn = document.getElementById('open-menu-btn');
+		const closeBtn = document.getElementById('close-menu-btn');
+		const sidebar = document.getElementById('sidebar-wrapper');
+		const overlay = document.getElementById('mobile-overlay');
+
+		function toggleMenu() {
+			const isOpen = sidebar.classList.contains('open');
+			if (isOpen) {
+				sidebar.classList.remove('open');
+				overlay.classList.remove('open');
+				document.body.style.overflow = '';
+			} else {
+				sidebar.classList.add('open');
+				overlay.classList.add('open');
+				document.body.style.overflow = 'hidden'; // previeni scroll dietro al menu
+			}
+		}
+
+		openBtn?.addEventListener('click', toggleMenu);
+		closeBtn?.addEventListener('click', toggleMenu);
+		overlay?.addEventListener('click', toggleMenu);
+	});
+</script>
+
 <style>
-	.container {
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 4rem 1.5rem;
-	}
-	
-	.content-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 3rem;
-		margin-top: 4rem;
-	}
-	
-	.mobile-skills {
-		display: block;
-	}
-	
-	.desktop-skills {
-		display: none;
-	}
-	
-	@media (min-width: 900px) {
-		.content-grid {
-			grid-template-columns: 1.5fr 1fr;
-			gap: 4rem;
-		}
-		
-		.mobile-skills {
-			display: none;
-		}
-		
-		.desktop-skills {
-			display: block;
-		}
-	}
-	
-	.column {
+	.cv-layout {
 		display: flex;
 		flex-direction: column;
-		gap: 4rem;
+		min-height: 100vh;
+		background-color: var(--bg-main);
+	}
+
+	.main-content {
+		width: 100%;
+		padding: 2rem 1.5rem;
+	}
+
+	/* --- MOBILE DRAWER STYLES --- */
+	.mobile-only {
+		display: flex;
+	}
+
+	.hamburger-btn {
+		background: rgba(138, 180, 248, 0.2);
+		color: var(--text-heading);
+		border: 1px solid var(--border);
+		padding: 0.6rem 1rem;
+		border-radius: 8px;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: 'Outfit', sans-serif;
+		font-weight: 600;
+		font-size: 0.95rem;
+		cursor: pointer;
+		margin-bottom: 2rem;
+		transition: background 0.3s ease;
+	}
+
+	.hamburger-btn:hover {
+		background: rgba(138, 180, 248, 0.4);
+	}
+
+	.hamburger-btn svg {
+		color: var(--text-heading);
+	}
+
+	.close-btn {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		background: transparent;
+		border: none;
+		color: var(--text-heading);
+		padding: 0.5rem;
+		cursor: pointer;
+		z-index: 100;
+	}
+
+	.overlay {
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		background: rgba(0,0,0,0.5);
+		z-index: 40;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s ease;
+	}
+
+	.overlay.open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.sidebar-container {
+		position: fixed;
+		top: 0;
+		left: -100%;
+		width: 85vw;
+		max-width: 320px;
+		height: 100vh;
+		z-index: 50;
+		transition: left 0.3s ease;
+		box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+		overflow-y: auto; /* scroll interno per schermi piccoli */
+	}
+
+	.sidebar-container.open {
+		left: 0;
+	}
+
+	/* --- DESKTOP STYLES --- */
+	@media (min-width: 900px) {
+		.cv-layout {
+			flex-direction: row;
+			max-width: none; /* Tolto il max-width per sfruttare tutto lo schermo */
+			margin: 0;
+		}
+		
+		.sidebar-container {
+			position: static;
+			height: auto;
+			width: auto;
+			max-width: none;
+			box-shadow: none;
+			flex: 0 0 320px;
+			left: 0;
+			overflow-y: visible;
+		}
+
+		.main-content {
+			flex: 1;
+			padding: 4rem 3rem; /* padding ottimizzato */
+		}
+
+		.mobile-only {
+			display: none !important;
+		}
+
+		.overlay {
+			display: none !important;
+		}
 	}
 </style>

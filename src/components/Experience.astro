@@ -102,21 +102,19 @@ const experiences = [
 ---
 
 <section>
-    <div class="section-title">
-        <h2>Esperienze Professionali</h2>
-    </div>
+    <h2 class="section-title">Esperienze Professionali</h2>
 
-    <div class="timeline">
+    <div class="exp-list">
         {experiences.map((exp, index) => (
-            <div class="timeline-item" style={`--delay: ${index * 0.1}s`}>
-                <div class="timeline-dot"></div>
-                <div class="timeline-content glass">
-                    <span class="period">{exp.period}</span>
+            <div class="exp-item" style={`--delay: ${index * 0.1}s`}>
+                <div class="exp-period">
+                    {exp.period}
+                </div>
+                <div class="exp-content">
                     <h3 class="role">{exp.role}</h3>
                     <div class="company-loc">
                         <span class="company">{exp.company}</span>
-                        <span class="dot-sep">•</span>
-                        <span class="location">{exp.location}</span>
+                        {exp.location && <span class="location"> - {exp.location}</span>}
                     </div>
                     {exp.desc && <p class="desc">{exp.desc}</p>}
                 </div>
@@ -128,95 +126,70 @@ const experiences = [
 <style>
     section {
         margin-top: 2rem;
+        margin-bottom: 3rem;
     }
 
-    .section-title h2 {
-        font-size: 2.5rem;
+    .section-title {
+        font-size: 1.8rem;
         margin-bottom: 2rem;
-        color: var(--accent-1);
     }
 
-    .timeline {
-        position: relative;
-        padding-left: 2rem;
+    .exp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
     }
 
-    .timeline::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        height: 100%;
-        width: 2px;
-        background: var(--border);
-        border-radius: 2px;
-    }
-
-    .timeline-item {
-        position: relative;
-        margin-bottom: 2.5rem;
+    .exp-item {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
         animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         opacity: 0;
         animation-delay: var(--delay);
     }
 
-    .timeline-dot {
-        position: absolute;
-        left: -2.35rem; /* Adjusted to center on the line */
-        top: 1.5rem;
-        width: 1rem;
-        height: 1rem;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 2px solid var(--accent-1);
-        z-index: 1;
-        transition: background 0.3s ease;
+    @media (min-width: 768px) {
+        .exp-item {
+            grid-template-columns: 220px 1fr;
+            gap: 2rem;
+        }
     }
 
-    .timeline-item:hover .timeline-dot {
-        background: var(--accent-1);
-        box-shadow: 0 0 10px var(--accent-1);
-    }
-
-    .timeline-content {
-        padding: 1.5rem 2rem;
-    }
-
-    .period {
-        font-size: 0.9rem;
-        color: var(--accent-2);
+    .exp-period {
+        font-size: 0.95rem;
+        color: var(--text-date);
         font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 0.5rem;
+        margin-top: 0.2rem;
+    }
+
+    .exp-content {
+        display: flex;
+        flex-direction: column;
     }
 
     .role {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-        color: var(--text-primary);
+        font-family: 'Outfit', system-ui, sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: var(--text-heading);
     }
 
     .company-loc {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-        color: var(--text-secondary);
         font-size: 1rem;
+        color: var(--text-main);
         margin-bottom: 0.5rem;
     }
 
-    .dot-sep {
-        color: var(--border);
+    .company {
+        font-weight: 500;
     }
 
     .desc {
-        margin-top: 1rem;
-        color: var(--text-secondary);
+        color: var(--text-main);
         font-size: 0.95rem;
-        line-height: 1.6;
+        line-height: 1.5;
     }
 
     @keyframes slideIn {
