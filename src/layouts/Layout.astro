@@ -12,97 +12,103 @@ const { title } = Astro.props;
 <html lang="it">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Simonluca Pisano - Professionista della Ristorazione" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="Simonluca Pisano — Tecnico Fibra Ottica, Ristorazione & System Administrator in Svizzera." />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="color-scheme" content="light dark" />
 		<script is:inline>
 			try {
-				document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+				document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light";
 			} catch {}
 		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
 	<body>
-		<div class="glow-bg glow-bg-1"></div>
-		<div class="glow-bg glow-bg-2"></div>
 		<ThemeSwitch />
 		<slot />
 	</body>
 </html>
+
 <style is:global>
 	:root {
-		--bg-light: #f8fafc;
-		--bg-dark: #0a0a0a;
-		--surface-light: rgba(255, 255, 255, 0.85);
-		--surface-dark: rgba(255, 255, 255, 0.02);
-		--surface-hover-light: rgba(255, 255, 255, 0.98);
-		--surface-hover-dark: rgba(255, 255, 255, 0.05);
-		--border-light: rgba(15, 23, 42, 0.12);
-		--border-dark: rgba(255, 255, 255, 0.08);
-		--text-primary-light: #0f172a;
-		--text-primary-dark: #f8fafc;
-		--text-secondary-light: #475569;
-		--text-secondary-dark: #94a3b8;
-		--accent-1-light: #2563eb;
-		--accent-1-dark: #3b82f6;
-		--accent-2-light: #7c3aed;
-		--accent-2-dark: #8b5cf6;
-		--card-shadow-light: 0 4px 20px rgba(15, 23, 42, 0.06);
-		--card-shadow-dark: 0 4px 20px rgba(0, 0, 0, 0.25);
+		--bg-light: #fafaf9;
+		--bg-dark: #0c0c0d;
+		--surface-light: #ffffff;
+		--surface-dark: #141416;
+		--surface-subtle-light: #f4f4f2;
+		--surface-subtle-dark: #1c1c1f;
+		--surface-hover-light: #f8f8f6;
+		--surface-hover-dark: #1f1f23;
+		--border-light: rgba(24, 24, 27, 0.09);
+		--border-dark: rgba(255, 255, 255, 0.09);
+		--border-strong-light: rgba(24, 24, 27, 0.16);
+		--border-strong-dark: rgba(255, 255, 255, 0.18);
+		--text-primary-light: #141413;
+		--text-primary-dark: #f4f4f5;
+		--text-secondary-light: #57534e;
+		--text-secondary-dark: #a1a1aa;
+		--text-tertiary-light: #78716c;
+		--text-tertiary-dark: #71717a;
+		--btn-primary-bg-light: #141413;
+		--btn-primary-fg-light: #ffffff;
+		--btn-primary-bg-dark: #f4f4f5;
+		--btn-primary-fg-dark: #141413;
+		--accent-light: #141413;
+		--accent-dark: #f4f4f5;
+		--card-shadow-light: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 24px rgba(0, 0, 0, 0.03);
+		--card-shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.25);
 
-		/* Fallback for browsers without light-dark() support */
+		/* Default to light theme (editorial minimalist) */
 		--bg: var(--bg-light);
 		--surface: var(--surface-light);
+		--surface-subtle: var(--surface-subtle-light);
 		--surface-hover: var(--surface-hover-light);
 		--border: var(--border-light);
+		--border-strong: var(--border-strong-light);
 		--text-primary: var(--text-primary-light);
 		--text-secondary: var(--text-secondary-light);
-		--accent-1: var(--accent-1-light);
-		--accent-2: var(--accent-2-light);
+		--text-tertiary: var(--text-tertiary-light);
+		--btn-primary-bg: var(--btn-primary-bg-light);
+		--btn-primary-fg: var(--btn-primary-fg-light);
+		--accent: var(--accent-light);
 		--card-shadow: var(--card-shadow-light);
+
+		color-scheme: light dark;
 
 		@media (prefers-color-scheme: dark) {
 			--bg: var(--bg-dark);
 			--surface: var(--surface-dark);
+			--surface-subtle: var(--surface-subtle-dark);
 			--surface-hover: var(--surface-hover-dark);
 			--border: var(--border-dark);
+			--border-strong: var(--border-strong-dark);
 			--text-primary: var(--text-primary-dark);
 			--text-secondary: var(--text-secondary-dark);
-			--accent-1: var(--accent-1-dark);
-			--accent-2: var(--accent-2-dark);
+			--text-tertiary: var(--text-tertiary-dark);
+			--btn-primary-bg: var(--btn-primary-bg-dark);
+			--btn-primary-fg: var(--btn-primary-fg-dark);
+			--accent: var(--accent-dark);
 			--card-shadow: var(--card-shadow-dark);
 		}
-
-		@supports (color: light-dark(white, black)) {
-			--bg: light-dark(var(--bg-light), var(--bg-dark));
-			--surface: light-dark(var(--surface-light), var(--surface-dark));
-			--surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
-			--border: light-dark(var(--border-light), var(--border-dark));
-			--text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
-			--text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
-			--accent-1: light-dark(var(--accent-1-light), var(--accent-1-dark));
-			--accent-2: light-dark(var(--accent-2-light), var(--accent-2-dark));
-		}
-
-		--accent-gradient: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
-
-		color-scheme: light dark;
 
 		&:has(> head > meta[name="color-scheme"][content="dark"]) {
 			color-scheme: dark;
 			--bg: var(--bg-dark);
 			--surface: var(--surface-dark);
+			--surface-subtle: var(--surface-subtle-dark);
 			--surface-hover: var(--surface-hover-dark);
 			--border: var(--border-dark);
+			--border-strong: var(--border-strong-dark);
 			--text-primary: var(--text-primary-dark);
 			--text-secondary: var(--text-secondary-dark);
-			--accent-1: var(--accent-1-dark);
-			--accent-2: var(--accent-2-dark);
+			--text-tertiary: var(--text-tertiary-dark);
+			--btn-primary-bg: var(--btn-primary-bg-dark);
+			--btn-primary-fg: var(--btn-primary-fg-dark);
+			--accent: var(--accent-dark);
 			--card-shadow: var(--card-shadow-dark);
 		}
 
@@ -110,12 +116,16 @@ const { title } = Astro.props;
 			color-scheme: light;
 			--bg: var(--bg-light);
 			--surface: var(--surface-light);
+			--surface-subtle: var(--surface-subtle-light);
 			--surface-hover: var(--surface-hover-light);
 			--border: var(--border-light);
+			--border-strong: var(--border-strong-light);
 			--text-primary: var(--text-primary-light);
 			--text-secondary: var(--text-secondary-light);
-			--accent-1: var(--accent-1-light);
-			--accent-2: var(--accent-2-light);
+			--text-tertiary: var(--text-tertiary-light);
+			--btn-primary-bg: var(--btn-primary-bg-light);
+			--btn-primary-fg: var(--btn-primary-fg-light);
+			--accent: var(--accent-light);
 			--card-shadow: var(--card-shadow-light);
 		}
 	}
@@ -126,69 +136,111 @@ const { title } = Astro.props;
 		padding: 0;
 	}
 
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+	}
+
 	body {
-		font-family: 'Outfit', system-ui, sans-serif;
+		font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 		background-color: var(--bg);
 		color: var(--text-primary);
 		line-height: 1.6;
 		overflow-x: hidden;
-		position: relative;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
 		transition: background-color 0.25s ease, color 0.25s ease;
 	}
 
-	.glow-bg {
-		position: fixed;
-		width: 600px;
-		height: 600px;
-		border-radius: 50%;
-		filter: blur(120px);
-		z-index: -1;
-		opacity: 0.15;
-		pointer-events: none;
-	}
-	
-	.glow-bg-1 {
-		top: -20%;
-		left: -10%;
-		background: var(--accent-1);
-	}
-	
-	.glow-bg-2 {
-		bottom: -20%;
-		right: -10%;
-		background: var(--accent-2);
-	}
-
 	h1, h2, h3, h4, h5, h6 {
-		font-weight: 800;
-		line-height: 1.2;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.025em;
 		color: var(--text-primary);
 	}
-	
-	a {
-		color: var(--accent-1);
-		text-decoration: none;
-		transition: all 0.3s ease;
-	}
-	
-	a:hover {
-		color: var(--accent-2);
+
+	.serif-italic {
+		font-family: 'Instrument Serif', Georgia, serif;
+		font-style: italic;
+		font-weight: 400;
+		letter-spacing: -0.01em;
 	}
 
-	.glass {
+	a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+	}
+
+	.card-surface {
 		background: var(--surface);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		border: 1px solid var(--border);
 		border-radius: 20px;
-		padding: 2rem;
 		box-shadow: var(--card-shadow);
-		transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+		transition: border-color 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease;
 	}
 
-	.glass:hover {
-		background: var(--surface-hover);
-		transform: translateY(-2px);
+	.card-surface:hover {
+		border-color: var(--border-strong);
+	}
+
+	.section-header {
+		margin-bottom: 1.75rem;
+	}
+
+	.section-header h2 {
+		font-size: clamp(1.65rem, 3vw, 2.05rem);
+		margin-bottom: 0.4rem;
+		letter-spacing: -0.03em;
+	}
+
+	.section-header p {
+		color: var(--text-secondary);
+		font-size: 0.98rem;
+	}
+
+	.pill-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.72rem 1.35rem;
+		border-radius: 999px;
+		font-family: inherit;
+		font-size: 0.92rem;
+		font-weight: 600;
+		cursor: pointer;
+		border: 1px solid transparent;
+		transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+		white-space: nowrap;
+	}
+
+	.pill-btn:active {
+		transform: scale(0.98);
+	}
+
+	.pill-btn-primary {
+		background: var(--btn-primary-bg);
+		color: var(--btn-primary-fg);
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+	}
+
+	.pill-btn-primary:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+		opacity: 0.94;
+	}
+
+	.pill-btn-secondary {
+		background: var(--surface);
+		color: var(--text-primary);
+		border-color: var(--border-strong);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	}
+
+	.pill-btn-secondary:hover {
+		background: var(--surface-subtle);
+		transform: translateY(-1px);
 	}
 
 	@media print {
@@ -202,12 +254,15 @@ const { title } = Astro.props;
 		}
 
 		body {
+			background: #ffffff !important;
+			color: #111111 !important;
 			-webkit-print-color-adjust: exact;
 			print-color-adjust: exact;
 		}
 
-		main.container {
-			padding: 1rem 0.5rem !important;
+		main.page-container {
+			padding: 0.5rem 0 !important;
+			max-width: 100% !important;
 		}
 
 		*,
@@ -217,20 +272,24 @@ const { title } = Astro.props;
 			transition: none !important;
 		}
 
-		h1, h2, h3, .section-title {
+		h1, h2, h3, .section-header {
 			break-after: avoid;
 			page-break-after: avoid;
 		}
 
-		.timeline-item,
-		.lang-item,
-		.langs-grid,
-		.card,
-		.header {
+		.exp-card,
+		.edu-card,
+		.lang-card,
+		.showcase-card,
+		.hero {
 			opacity: 1 !important;
 			transform: none !important;
 			break-inside: avoid;
 			page-break-inside: avoid;
+		}
+
+		.exp-card.is-collapsed {
+			display: flex !important;
 		}
 	}
 </style>

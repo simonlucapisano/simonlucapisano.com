@@ -5,243 +5,481 @@ const experiences = [
         role: "Tecnico installatore fibra ottica",
         company: "Multinet",
         location: "Locarno (TI), Svizzera",
-        desc: ""
+        desc: "",
+        category: "tech",
+        initials: "MN",
+        current: true
     },
     {
         period: "Giugno 2026 - Settembre 2026",
         role: "Cameriere",
         company: "Swiss Diamond Boutique Hotel “La Romantica”",
         location: "Melide (TI), Svizzera",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "SD"
     },
     {
         period: "Maggio 2026 - Giugno 2026",
         role: "Cameriere",
         company: "Ristorante “La Rocca”",
         location: "Agno (TI), Svizzera",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "LR"
     },
     {
         period: "Novembre 2025 - Maggio 2026",
         role: "Cameriere",
         company: "Ristorante “La Griglia”",
         location: "Taverne (TI), Svizzera",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "LG"
     },
     {
         period: "Maggio 2025 - Settembre 2025",
         role: "Cameriere",
         company: "Ristorante “Les Arsenaux”",
         location: "Fribourg (FR), Svizzera",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "LA"
     },
     {
         period: "Marzo 2025 - Maggio 2025",
         role: "Cameriere",
         company: "Ristorante “DaVinci”",
         location: "Fribourg (FR), Svizzera",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "DV"
     },
     {
         period: "Ottobre 2024 - Aprile 2025",
         role: "Postino",
         company: "LaPoste Suisse SA",
         location: "Fribourg (FR), Svizzera",
-        desc: ""
+        desc: "",
+        category: "tech",
+        initials: "LP"
     },
     {
         period: "Marzo 2023 - Agosto 2024",
         role: "Barista/Cameriere",
         company: "Ristorante “Solemio” Italpla Sàrl",
         location: "Fribourg (FR), Svizzera",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "SM"
     },
     {
         period: "Giugno 2022 - Settembre 2022",
         role: "Barista/Cameriere",
         company: "Gruppo Leardini",
         location: "Riccione (RI), Italia",
-        desc: "Ristorante “Sestopiano” e hotel “Lungomare”. Ho anche lavorato in tutti gli altri ristoranti del Gruppo Leardini: Hotel WE.ME., ristorante Settimopiano, Hotel MonChéri, Hotel Maestrale, Lido sulla spiaggia “Le Palme 88-89”"
+        desc: "Ristorante “Sestopiano” e hotel “Lungomare”. Ho anche lavorato in tutti gli altri ristoranti del Gruppo Leardini: Hotel WE.ME., ristorante Settimopiano, Hotel MonChéri, Hotel Maestrale, Lido sulla spiaggia “Le Palme 88-89”",
+        category: "service",
+        initials: "GL"
     },
     {
         period: "Maggio 2022",
         role: "Barista/Cameriere",
         company: "Umami Bistrot",
         location: "Lamezia Terme (CZ), Italia",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "UB"
     },
     {
         period: "Agosto 2021 - Settembre 2021",
         role: "Barista/Cameriere",
         company: "Caffe-Gelateria “La Pantera Rosa”",
         location: "Gizzeria Lido (CZ), Italia",
-        desc: ""
+        desc: "",
+        category: "service",
+        initials: "PR"
     },
     {
         period: "Luglio 2021",
         role: "Cuoco",
         company: "Ristorante “Il Quadrifoglio”",
         location: "Lamezia Terme (CZ), Italia",
-        desc: ""
+        desc: "",
+        category: "kitchen",
+        initials: "IQ"
     },
     {
         period: "Novembre 2020 - Maggio 2021",
         role: "Elettricista",
         company: "Presso privato",
         location: "Lamezia Terme (CZ), Italia",
-        desc: ""
+        desc: "",
+        category: "tech",
+        initials: "EL"
     },
     {
         period: "Giugno 2017 - Agosto 2017",
         role: "Cuoco",
         company: "Ristorante Italiano “Hexenweier” nell’hotel “Der Öschberghof”",
         location: "Donaueschingen (VS), Germania",
-        desc: ""
+        desc: "",
+        category: "kitchen",
+        initials: "ÖB"
     },
     {
         period: "Ottobre 2016 - Novembre 2016",
         role: "Cuoco",
         company: "Ristorante “Il Veliero”",
         location: "Crotone (KR), Italia",
-        desc: ""
+        desc: "",
+        category: "kitchen",
+        initials: "IV"
     },
     {
         period: "Giugno 2016 - Luglio 2016",
         role: "Cuoco",
         company: "Villaggio turistico “Trevi Village”",
         location: "Coreca (CS), Italia",
-        desc: ""
+        desc: "",
+        category: "kitchen",
+        initials: "TV"
     },
     {
         period: "Ottobre 2015 - Aprile 2016",
         role: "Cuoco",
         company: "Ristorante “Maris”",
         location: "Nocera (CZ), Italia",
-        desc: ""
+        desc: "",
+        category: "kitchen",
+        initials: "MR"
     }
 ];
+
+const INITIAL_VISIBLE = 6;
 ---
 
-<section>
-    <div class="section-title">
+<section id="esperienze" class="exp-section">
+    <div class="section-header">
         <h2 data-i18n="exp.title">Esperienze Professionali</h2>
+        <p data-i18n="exp.subtitle">Dove ho lavorato e cosa ho costruito nel tempo.</p>
     </div>
 
-    <div class="timeline">
+    <div class="filter-bar no-print" role="tablist" aria-label="Filtra esperienze">
+        <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">
+            <span data-i18n="exp.filter.all">Tutte</span>
+            <span class="filter-count">{experiences.length}</span>
+        </button>
+        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="tech">
+            <span data-i18n="exp.filter.tech">Tecnica & Logistica</span>
+            <span class="filter-count">{experiences.filter(e => e.category === 'tech').length}</span>
+        </button>
+        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="service">
+            <span data-i18n="exp.filter.service">Sala & Bar</span>
+            <span class="filter-count">{experiences.filter(e => e.category === 'service').length}</span>
+        </button>
+        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="kitchen">
+            <span data-i18n="exp.filter.kitchen">Cucina</span>
+            <span class="filter-count">{experiences.filter(e => e.category === 'kitchen').length}</span>
+        </button>
+    </div>
+
+    <div class="exp-list" id="exp-list">
         {experiences.map((exp, index) => (
-            <div class="timeline-item" style={`--delay: ${index * 0.1}s`}>
-                <div class="timeline-dot"></div>
-                <div class="timeline-content glass">
-                    <span class="period" data-i18n={`exp.${index}.period`}>{exp.period}</span>
-                    <h3 class="role" data-i18n={`exp.${index}.role`}>{exp.role}</h3>
-                    <div class="company-loc">
-                        <span class="company" data-i18n={`exp.${index}.company`}>{exp.company}</span>
-                        <span class="dot-sep">•</span>
-                        <span class="location" data-i18n={`exp.${index}.location`}>{exp.location}</span>
-                    </div>
-                    {exp.desc && <p class="desc" data-i18n={`exp.${index}.desc`}>{exp.desc}</p>}
+            <article
+                class:list={["exp-card", "card-surface", { "is-collapsed": index >= INITIAL_VISIBLE }]}
+                data-category={exp.category}
+                data-index={index}
+            >
+                <div class:list={["exp-monogram", { "is-current": exp.current }]} aria-hidden="true">
+                    {exp.initials}
                 </div>
-            </div>
+
+                <div class="exp-body">
+                    <div class="exp-top">
+                        <div class="exp-headings">
+                            <h3 class="exp-role" data-i18n={`exp.${index}.role`}>{exp.role}</h3>
+                            <p class="exp-company" data-i18n={`exp.${index}.company`}>{exp.company}</p>
+                        </div>
+
+                        <div class="exp-badges">
+                            <span class:list={["exp-period", { "is-current": exp.current }]} data-i18n={`exp.${index}.period`}>
+                                {exp.period}
+                            </span>
+                            <span class="exp-location">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span data-i18n={`exp.${index}.location`}>{exp.location}</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    {exp.desc && (
+                        <p class="exp-desc" data-i18n={`exp.${index}.desc`}>{exp.desc}</p>
+                    )}
+                </div>
+            </article>
         ))}
+    </div>
+
+    <div class="exp-footer no-print" id="exp-toggle-wrap">
+        <button type="button" id="exp-toggle-btn" class="pill-btn pill-btn-secondary">
+            <span id="exp-toggle-label" data-i18n="exp.showAll">Mostra tutte le esperienze</span>
+            <svg id="exp-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
     </div>
 </section>
 
+<script>
+    import { translations } from "../data/i18n.js";
+
+    const INITIAL_VISIBLE = 6;
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>(".filter-pill[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>(".exp-card");
+    const toggleWrap = document.getElementById("exp-toggle-wrap");
+    const toggleBtn = document.getElementById("exp-toggle-btn");
+    const toggleLabel = document.getElementById("exp-toggle-label");
+    const toggleIcon = document.getElementById("exp-toggle-icon");
+
+    let activeFilter = "all";
+    let isExpanded = false;
+
+    function updateToggleText() {
+        if (!toggleLabel) return;
+        const lang = (document.documentElement.lang || "it") as keyof typeof translations;
+        const dict = translations[lang] || translations.it;
+        const key = isExpanded ? "exp.showLess" : "exp.showAll";
+        toggleLabel.dataset.i18n = key;
+        toggleLabel.textContent = dict[key];
+        if (toggleIcon) {
+            toggleIcon.style.transform = isExpanded ? "rotate(180deg)" : "rotate(0deg)";
+        }
+    }
+
+    function renderList() {
+        let matched = 0;
+        cards.forEach((card) => {
+            const cat = card.dataset.category;
+            const matches = activeFilter === "all" || cat === activeFilter;
+            if (!matches) {
+                card.style.display = "none";
+                card.classList.remove("is-collapsed");
+            } else {
+                card.style.display = "";
+                const shouldHide = activeFilter === "all" && !isExpanded && matched >= INITIAL_VISIBLE;
+                card.classList.toggle("is-collapsed", shouldHide);
+                matched++;
+            }
+        });
+
+        if (toggleWrap) {
+            toggleWrap.style.display = activeFilter === "all" && matched > INITIAL_VISIBLE ? "flex" : "none";
+        }
+        updateToggleText();
+    }
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter || "all";
+            filterButtons.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle("active", active);
+                b.setAttribute("aria-selected", String(active));
+            });
+            renderList();
+        });
+    });
+
+    toggleBtn?.addEventListener("click", () => {
+        isExpanded = !isExpanded;
+        renderList();
+    });
+
+    document.addEventListener("langchange", updateToggleText);
+    renderList();
+</script>
+
 <style>
-    section {
-        margin-top: 2rem;
+    .exp-section {
+        scroll-margin-top: 6rem;
     }
 
-    .section-title h2 {
-        font-size: 2.5rem;
-        margin-bottom: 2rem;
-        color: var(--accent-1);
-    }
-
-    .timeline {
-        position: relative;
-        padding-left: 2rem;
-    }
-
-    .timeline::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        height: 100%;
-        width: 2px;
-        background: var(--border);
-        border-radius: 2px;
-    }
-
-    .timeline-item {
-        position: relative;
-        margin-bottom: 2.5rem;
-        animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        opacity: 0;
-        animation-delay: var(--delay);
-    }
-
-    .timeline-dot {
-        position: absolute;
-        left: -2.35rem; /* Adjusted to center on the line */
-        top: 1.5rem;
-        width: 1rem;
-        height: 1rem;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 2px solid var(--accent-1);
-        z-index: 1;
-        transition: background 0.3s ease;
-    }
-
-    .timeline-item:hover .timeline-dot {
-        background: var(--accent-1);
-        box-shadow: 0 0 10px var(--accent-1);
-    }
-
-    .timeline-content {
-        padding: 1.5rem 2rem;
-    }
-
-    .period {
-        font-size: 0.9rem;
-        color: var(--accent-2);
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 0.5rem;
-    }
-
-    .role {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-        color: var(--text-primary);
-    }
-
-    .company-loc {
+    .filter-bar {
         display: flex;
         flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .filter-pill {
+        display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.45rem;
+        padding: 0.48rem 0.95rem;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
         color: var(--text-secondary);
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .dot-sep {
-        color: var(--border);
+    .filter-pill:hover {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
     }
 
-    .desc {
-        margin-top: 1rem;
+    .filter-pill.active {
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-fg);
+        border-color: transparent;
+    }
+
+    .filter-count {
+        font-size: 0.74rem;
+        opacity: 0.72;
+        font-weight: 600;
+    }
+
+    .exp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .exp-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.1rem;
+        padding: 1.35rem 1.45rem;
+    }
+
+    .exp-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .exp-card.is-collapsed {
+        display: none;
+    }
+
+    .exp-monogram {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
         color: var(--text-secondary);
-        font-size: 0.95rem;
-        line-height: 1.6;
     }
 
-    @keyframes slideIn {
-        from { opacity: 0; transform: translateX(-20px); }
-        to { opacity: 1; transform: translateX(0); }
+    .exp-monogram.is-current {
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-fg);
+        border-color: transparent;
+    }
+
+    .exp-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .exp-top {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+        .exp-top {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+    }
+
+    .exp-headings {
+        min-width: 0;
+    }
+
+    .exp-role {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.2rem;
+    }
+
+    .exp-company {
+        font-size: 0.94rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .exp-badges {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+        flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+        .exp-badges {
+            align-items: flex-end;
+            text-align: right;
+        }
+    }
+
+    .exp-period {
+        display: inline-block;
+        padding: 0.24rem 0.68rem;
+        border-radius: 999px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+    }
+
+    .exp-period.is-current {
+        background: var(--btn-primary-bg);
+        color: var(--btn-primary-fg);
+        border-color: transparent;
+    }
+
+    .exp-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.8rem;
+        color: var(--text-tertiary);
+    }
+
+    .exp-desc {
+        margin-top: 0.85rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        line-height: 1.65;
+    }
+
+    .exp-footer {
+        display: flex;
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+
+    #exp-toggle-icon {
+        transition: transform 0.22s ease;
     }
 </style>

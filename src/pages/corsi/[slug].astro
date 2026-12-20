@@ -12,11 +12,11 @@ export function getStaticPaths() {
 const { course } = Astro.props;
 ---
 
-<Layout title={`${course.title} - Simonluca Pisano`}>
+<Layout title={`${course.title} — Simonluca Pisano`}>
     <main class="container">
         <div class="nav-back">
-            <a href="/" class="back-link">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <a href="/#corsi" class="back-link pill-btn pill-btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span data-i18n="nav.backToCv">Torna al Curriculum</span>
             </a>
         </div>
@@ -28,11 +28,8 @@ const { course } = Astro.props;
                 <p class="desc" data-i18n={`course.${course.slug}.desc`}>{course.desc}</p>
             </div>
 
-            <div class="cert-image-container glass">
-                <img src={course.image} alt={`Corso ${course.title}`} class="cert-image" onerror="this.src='/assets/placeholder.jpg'" />
-                <div class="placeholder-text">
-                    [Inserisci l'immagine <strong>{course.image.split('/').pop()}</strong> nella cartella public/assets/]
-                </div>
+            <div class="cert-image-container card-surface">
+                <img src={course.image} alt={`Corso ${course.title}`} class="cert-image" />
             </div>
         </article>
     </main>
@@ -40,70 +37,48 @@ const { course } = Astro.props;
 
 <style>
     .container {
-        max-width: 1000px;
+        max-width: 820px;
         margin: 0 auto;
-        padding: 4rem 1rem;
+        padding: 2.5rem 1.25rem 4rem;
     }
 
     .nav-back {
-        margin-bottom: 3rem;
-    }
-
-    .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-weight: 600;
-        color: var(--text-secondary);
-        transition: color 0.3s ease;
-    }
-
-    .back-link:hover {
-        color: var(--accent-1);
-    }
-
-    .cert-page {
-        animation: fadeIn 0.8s ease-out;
+        margin-bottom: 2.5rem;
     }
 
     .cert-header {
         text-align: center;
-        margin-bottom: 4rem;
+        margin-bottom: 2.5rem;
     }
 
     .period {
-        font-size: 1rem;
-        color: var(--accent-2);
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        font-size: 0.8rem;
         font-weight: 600;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 1rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.85rem;
     }
 
     .title {
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        color: var(--accent-1);
-        margin-bottom: 1rem;
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: -0.03em;
+        margin-bottom: 0.75rem;
     }
 
     .desc {
-        font-size: 1.2rem;
+        font-size: 1.02rem;
         color: var(--text-secondary);
-        max-width: 600px;
+        max-width: 580px;
         margin: 0 auto;
-        line-height: 1.6;
+        line-height: 1.65;
     }
 
     .cert-image-container {
-        position: relative;
-        width: 100%;
-        min-height: 400px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 1rem;
-        text-align: center;
+        padding: 1.25rem;
         overflow: hidden;
     }
 
@@ -112,23 +87,6 @@ const { course } = Astro.props;
         height: auto;
         border-radius: 12px;
         object-fit: contain;
-        position: relative;
-        z-index: 2;
-    }
-
-    .placeholder-text {
-        position: absolute;
-        color: var(--text-secondary);
-        font-size: 1.1rem;
-        z-index: 1;
-        background: var(--bg);
-        padding: 2rem;
-        border-radius: 8px;
-        border: 2px dashed var(--border);
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+        display: block;
     }
 </style>

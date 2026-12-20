@@ -17,7 +17,7 @@ export const translations = {
         "controls.theme.dark.title": "Modalità scura",
         "controls.lang.label": "Cambia lingua",
 
-        "header.subtitle": "Professionista della Ristorazione & System Administrator",
+        "header.subtitle": "Tecnico Fibra Ottica · Ristorazione · System Admin",
         "header.location": "6982 Agno, Svizzera",
         "header.permits": "Permesso di soggiorno: B | Patenti: A2 - B",
         "header.bio": "Professionista della ristorazione formato IPSSAR con esperienza completa in cucina e sala, maturata in ristoranti e hotel in Italia, Germania e Svizzera. Solido background da cuoco, mise en place e servizio, e forte operatività come barista/cameriere su caffetteria e cocktail.",
@@ -184,7 +184,49 @@ export const translations = {
         "course.corso-orogel.title": "Orogel",
         "course.corso-orogel.desc": "Legumi surgelati; Tecniche di coltura, stagionalità della produzione, processi di trattamento industriali",
 
-        "nav.backToCv": "Torna al Curriculum"
+        "nav.backToCv": "Torna al Curriculum",
+        "nav.experience": "Esperienze",
+        "nav.education": "Formazione",
+        "nav.certificates": "Certificati",
+        "nav.contact": "Contatti",
+
+        "hero.greeting": "Ciao, sono Simonluca",
+        "hero.emailBtn": "Scrivimi una email",
+        "hero.copyEmail": "Copia email",
+        "hero.copied": "Email copiata!",
+        "hero.callBtn": "Chiama",
+
+        "exp.subtitle": "Dove ho lavorato e cosa ho costruito nel tempo.",
+        "exp.filter.all": "Tutte",
+        "exp.filter.tech": "Tecnica & Logistica",
+        "exp.filter.service": "Sala & Bar",
+        "exp.filter.kitchen": "Cucina",
+        "exp.showAll": "Mostra tutte le esperienze",
+        "exp.showLess": "Mostra meno",
+
+        "edu.subtitle": "Le basi del mio percorso formativo.",
+        "skills.subtitle": "Lingue parlate e competenze operative.",
+        "skills.capTitle": "Competenze",
+        "skills.cap.0": "Installazione Fibra Ottica",
+        "skills.cap.1": "Impianti Elettrici",
+        "skills.cap.2": "System Administration",
+        "skills.cap.3": "Servizio di Sala & Bar",
+        "skills.cap.4": "Cucina & Mise en Place",
+        "skills.cap.5": "Normative HACCP",
+
+        "cert.subtitle": "Qualifiche e attestati ufficiali.",
+        "course.subtitle": "Formazione specialistica e aggiornamenti.",
+
+        "marquee.0": "Affidabilità",
+        "marquee.1": "Precisione tecnica",
+        "marquee.2": "Velocità & Ordine",
+        "marquee.3": "Versatilità",
+        "marquee.4": "Problem Solving",
+        "marquee.5": "Lavoro di Squadra",
+
+        "contact.title": "Parliamone insieme.",
+        "contact.subtitle": "Disponibile per nuove opportunità e collaborazioni in Ticino e in Svizzera.",
+        "footer.rights": "Tutti i diritti riservati."
     },
 
     en: {
@@ -198,7 +240,7 @@ export const translations = {
         "controls.theme.dark.title": "Dark mode",
         "controls.lang.label": "Change language",
 
-        "header.subtitle": "Hospitality Professional & System Administrator",
+        "header.subtitle": "Fiber Optic Technician · Hospitality · System Admin",
         "header.location": "6982 Agno, Switzerland",
         "header.permits": "Residence Permit: B | Driving Licenses: A2 - B",
         "header.bio": "IPSSAR-trained hospitality professional with comprehensive kitchen and dining room experience gained in restaurants and hotels across Italy, Germany, and Switzerland. Solid background as a chef, in mise en place and table service, paired with strong operational skills as a bartender/waiter in coffee shop and cocktail service.",
@@ -365,7 +407,49 @@ export const translations = {
         "course.corso-orogel.title": "Orogel",
         "course.corso-orogel.desc": "Frozen legumes: cultivation techniques, production seasonality, and industrial processing methods",
 
-        "nav.backToCv": "Back to CV"
+        "nav.backToCv": "Back to CV",
+        "nav.experience": "Experience",
+        "nav.education": "Education",
+        "nav.certificates": "Certificates",
+        "nav.contact": "Contact",
+
+        "hero.greeting": "Hi, I'm Simonluca",
+        "hero.emailBtn": "Send an email",
+        "hero.copyEmail": "Copy email",
+        "hero.copied": "Email copied!",
+        "hero.callBtn": "Call",
+
+        "exp.subtitle": "Where I've worked and what I've built along the way.",
+        "exp.filter.all": "All",
+        "exp.filter.tech": "Tech & Logistics",
+        "exp.filter.service": "Service & Bar",
+        "exp.filter.kitchen": "Kitchen",
+        "exp.showAll": "View all experience",
+        "exp.showLess": "Show less",
+
+        "edu.subtitle": "The foundation behind how I learn and work.",
+        "skills.subtitle": "Languages spoken and core capabilities.",
+        "skills.capTitle": "Capabilities",
+        "skills.cap.0": "Fiber Optic Installation",
+        "skills.cap.1": "Electrical Systems",
+        "skills.cap.2": "System Administration",
+        "skills.cap.3": "Dining & Bar Service",
+        "skills.cap.4": "Kitchen & Mise en Place",
+        "skills.cap.5": "HACCP Standards",
+
+        "cert.subtitle": "Official certifications and qualifications.",
+        "course.subtitle": "Specialized training and workshops.",
+
+        "marquee.0": "Reliability",
+        "marquee.1": "Technical Precision",
+        "marquee.2": "Speed & Order",
+        "marquee.3": "Versatility",
+        "marquee.4": "Problem Solving",
+        "marquee.5": "Teamwork",
+
+        "contact.title": "Let's connect.",
+        "contact.subtitle": "Open to new opportunities and collaborations in Ticino and across Switzerland.",
+        "footer.rights": "All rights reserved."
     },
 
     de: {
@@ -379,7 +463,7 @@ export const translations = {
         "controls.theme.dark.title": "Dunkler Modus",
         "controls.lang.label": "Sprache ändern",
 
-        "header.subtitle": "Gastronomiefachmann & Systemadministrator",
+        "header.subtitle": "Glasfasertechniker · Gastronomie · Systemadmin",
         "header.location": "6982 Agno, Schweiz",
         "header.permits": "Aufenthaltsbewilligung: B | Führerscheine: A2 - B",
         "header.bio": "IPSSAR-ausgebildeter Gastronomiefachmann mit umfassender Erfahrung in Küche und Service, erworben in Restaurants und Hotels in Italien, Deutschland und der Schweiz. Fundierter Hintergrund als Koch, in Mise en Place und Gästebetreuung sowie starke operative Kompetenz als Barkeeper/Kellner im Bereich Café und Cocktails.",
@@ -546,7 +630,49 @@ export const translations = {
         "course.corso-orogel.title": "Orogel",
         "course.corso-orogel.desc": "Tiefkühl-Hülsenfrüchte: Anbautechniken, Saisonalität der Produktion und industrielle Verarbeitungsprozesse",
 
-        "nav.backToCv": "Zurück zum Lebenslauf"
+        "nav.backToCv": "Zurück zum Lebenslauf",
+        "nav.experience": "Erfahrung",
+        "nav.education": "Ausbildung",
+        "nav.certificates": "Zertifikate",
+        "nav.contact": "Kontakt",
+
+        "hero.greeting": "Hallo, ich bin Simonluca",
+        "hero.emailBtn": "E-Mail senden",
+        "hero.copyEmail": "E-Mail kopieren",
+        "hero.copied": "E-Mail kopiert!",
+        "hero.callBtn": "Anrufen",
+
+        "exp.subtitle": "Wo ich gearbeitet und welche Erfahrungen ich gesammelt habe.",
+        "exp.filter.all": "Alle",
+        "exp.filter.tech": "Technik & Logistik",
+        "exp.filter.service": "Service & Bar",
+        "exp.filter.kitchen": "Küche",
+        "exp.showAll": "Alle Erfahrungen anzeigen",
+        "exp.showLess": "Weniger anzeigen",
+
+        "edu.subtitle": "Die Grundlagen meines Werdegangs.",
+        "skills.subtitle": "Sprachkenntnisse und Kernkompetenzen.",
+        "skills.capTitle": "Kompetenzen",
+        "skills.cap.0": "Glasfaser-Installation",
+        "skills.cap.1": "Elektroinstallationen",
+        "skills.cap.2": "Systemadministration",
+        "skills.cap.3": "Service & Bar",
+        "skills.cap.4": "Küche & Mise en Place",
+        "skills.cap.5": "HACCP-Richtlinien",
+
+        "cert.subtitle": "Offizielle Zertifikate und Qualifikationen.",
+        "course.subtitle": "Fachkurse und Weiterbildungen.",
+
+        "marquee.0": "Zuverlässigkeit",
+        "marquee.1": "Technische Präzision",
+        "marquee.2": "Schnelligkeit & Ordnung",
+        "marquee.3": "Vielseitigkeit",
+        "marquee.4": "Problemlösung",
+        "marquee.5": "Teamarbeit",
+
+        "contact.title": "Lass uns sprechen.",
+        "contact.subtitle": "Offen für neue Möglichkeiten und Zusammenarbeit im Tessin und in der Schweiz.",
+        "footer.rights": "Alle Rechte vorbehalten."
     },
 
     fr: {
@@ -560,7 +686,7 @@ export const translations = {
         "controls.theme.dark.title": "Mode sombre",
         "controls.lang.label": "Changer de langue",
 
-        "header.subtitle": "Professionnel de la Restauration & Administrateur Système",
+        "header.subtitle": "Technicien Fibre Optique · Restauration · Admin Système",
         "header.location": "6982 Agno, Suisse",
         "header.permits": "Permis de séjour : B | Permis de conduire : A2 - B",
         "header.bio": "Professionnel de la restauration formé à l'IPSSAR avec une expérience complète en cuisine et en salle, acquise dans des restaurants et hôtels en Italie, en Allemagne et en Suisse. Solide parcours de cuisinier, mise en place et service, ainsi qu'une forte maîtrise opérationnelle en tant que barman/serveur en cafétéria et cocktails.",
@@ -727,6 +853,48 @@ export const translations = {
         "course.corso-orogel.title": "Orogel",
         "course.corso-orogel.desc": "Légumineuses surgelées : techniques de culture, saisonnalité de la production, procédés de traitement industriels",
 
-        "nav.backToCv": "Retour au CV"
+        "nav.backToCv": "Retour au CV",
+        "nav.experience": "Expériences",
+        "nav.education": "Formation",
+        "nav.certificates": "Certificats",
+        "nav.contact": "Contact",
+
+        "hero.greeting": "Salut, je suis Simonluca",
+        "hero.emailBtn": "Envoyer un e-mail",
+        "hero.copyEmail": "Copier l'e-mail",
+        "hero.copied": "E-mail copié !",
+        "hero.callBtn": "Appeler",
+
+        "exp.subtitle": "Où j'ai travaillé et ce que j'ai accompli.",
+        "exp.filter.all": "Toutes",
+        "exp.filter.tech": "Technique & Logistique",
+        "exp.filter.service": "Salle & Bar",
+        "exp.filter.kitchen": "Cuisine",
+        "exp.showAll": "Voir toutes les expériences",
+        "exp.showLess": "Afficher moins",
+
+        "edu.subtitle": "Les bases de mon parcours académique.",
+        "skills.subtitle": "Langues parlées et compétences clés.",
+        "skills.capTitle": "Compétences",
+        "skills.cap.0": "Installation Fibre Optique",
+        "skills.cap.1": "Installations Électriques",
+        "skills.cap.2": "Administration Système",
+        "skills.cap.3": "Service en Salle & Bar",
+        "skills.cap.4": "Cuisine & Mise en Place",
+        "skills.cap.5": "Normes HACCP",
+
+        "cert.subtitle": "Certifications et qualifications officielles.",
+        "course.subtitle": "Formations spécialisées et ateliers.",
+
+        "marquee.0": "Fiabilité",
+        "marquee.1": "Précision technique",
+        "marquee.2": "Rapidité & Ordre",
+        "marquee.3": "Polyvalence",
+        "marquee.4": "Résolution de problèmes",
+        "marquee.5": "Travail d'équipe",
+
+        "contact.title": "Restons en contact.",
+        "contact.subtitle": "Disponible pour de nouvelles opportunités et collaborations au Tessin et en Suisse.",
+        "footer.rights": "Tous droits réservés."
     }
 };

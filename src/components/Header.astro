@@ -1,189 +1,234 @@
 ---
 ---
-<header class="header">
-    <div class="profile-info">
-        <div class="header-top">
-            <div class="header-photo">
-                <div class="profile-pic-container">
-                    <img src="/assets/Profilo.jpg" alt="Simonluca Pisano" class="profile-pic" />
-                </div>
-            </div>
-            <div class="header-text">
-                <h1 class="name">SIMONLUCA <span class="gradient-text">PISANO</span></h1>
-                <p class="subtitle" data-i18n="header.subtitle">Professionista della Ristorazione & System Administrator</p>
-            </div>
-        </div>
+<header class="hero">
+    <div class="hero-avatar-wrap">
+        <img src="/assets/Profilo.jpg" alt="Simonluca Pisano" class="hero-avatar" />
+    </div>
 
-        <div class="contact-links glass">
-            <a href="mailto:simonluca.pisano@outlook.com" class="contact-item">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                simonluca.pisano@outlook.com
-            </a>
-            <a href="tel:+41782524484" class="contact-item">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                +41 78 252 4484
-            </a>
-            <div class="contact-item">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                <span data-i18n="header.location">6982 Agno, Svizzera</span>
-            </div>
-            <div class="contact-item highlight" data-i18n="header.permits">
-                Permesso di soggiorno: B | Patenti: A2 - B
-            </div>
-        </div>
+    <p class="hero-greeting">
+        <span class="wave" aria-hidden="true">👋</span>
+        <span data-i18n="hero.greeting">Ciao, sono Simonluca</span>
+    </p>
 
-        <p class="bio" data-i18n="header.bio">
+    <h1 class="hero-title">
+        Simonluca <span class="serif-italic">Pisano</span>
+    </h1>
+
+    <p class="hero-role" data-i18n="header.subtitle">
+        Tecnico Fibra Ottica · Ristorazione · System Admin
+    </p>
+
+    <div class="hero-bio-wrap">
+        <p class="hero-bio" data-i18n="header.bio">
             Professionista della ristorazione formato IPSSAR con esperienza completa in cucina e sala, maturata in ristoranti e hotel in Italia, Germania e Svizzera. Solido background da cuoco, mise en place e servizio, e forte operatività come barista/cameriere su caffetteria e cocktail.
         </p>
-        <p class="bio-strong" data-i18n="header.bioStrong">Punti di forza: affidabilità nei picchi di lavoro, velocità e ordine in preparazione/servizio, versatilità nel coprire turnazioni in più reparti e adattabilità ai contesti turistici.</p>
-        
-        <a href="#certificati" class="jump-link" data-i18n="header.jumpCert">
-            Visualizza i Certificati ↓
+        <p class="hero-bio-strong" data-i18n="header.bioStrong">
+            Punti di forza: affidabilità nei picchi di lavoro, velocità e ordine in preparazione/servizio, versatilità nel coprire turnazioni in più reparti e adattabilità ai contesti turistici.
+        </p>
+    </div>
+
+    <div class="hero-meta">
+        <span class="meta-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span data-i18n="header.location">6982 Agno, Svizzera</span>
+        </span>
+        <span class="meta-chip" data-i18n="header.permits">
+            Permesso di soggiorno: B | Patenti: A2 - B
+        </span>
+    </div>
+
+    <div class="hero-actions no-print">
+        <a href="mailto:simonluca.pisano@outlook.com" class="pill-btn pill-btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span data-i18n="hero.emailBtn">Scrivimi una email</span>
+        </a>
+
+        <button type="button" class="pill-btn pill-btn-secondary copy-email-btn" data-email="simonluca.pisano@outlook.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span class="copy-label" data-i18n="hero.copyEmail">Copia email</span>
+        </button>
+
+        <a href="tel:+41782524484" class="pill-btn pill-btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>+41 78 252 4484</span>
         </a>
     </div>
 </header>
 
-<style>
-    .header {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-        animation: fadeIn 1s ease-out;
+<script>
+    import { translations } from "../data/i18n.js";
+
+    function bindCopyButtons() {
+        const buttons = document.querySelectorAll<HTMLButtonElement>(".copy-email-btn");
+        buttons.forEach((btn) => {
+            if (btn.dataset.bound === "true") return;
+            btn.dataset.bound = "true";
+            btn.addEventListener("click", async () => {
+                const email = btn.dataset.email || "simonluca.pisano@outlook.com";
+                try {
+                    await navigator.clipboard.writeText(email);
+                } catch {
+                    const input = document.createElement("input");
+                    input.value = email;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(input);
+                }
+                const label = btn.querySelector<HTMLElement>(".copy-label");
+                const lang = (document.documentElement.lang || "it") as keyof typeof translations;
+                const dict = translations[lang] || translations.it;
+                if (label) {
+                    label.textContent = dict["hero.copied"] || "Email copiata!";
+                    setTimeout(() => {
+                        const currentLang = (document.documentElement.lang || "it") as keyof typeof translations;
+                        const currentDict = translations[currentLang] || translations.it;
+                        label.textContent = currentDict["hero.copyEmail"] || "Copia email";
+                    }, 2000);
+                }
+            });
+        });
     }
 
-    .header-top {
+    bindCopyButtons();
+</script>
+
+<style>
+    .hero {
         display: flex;
         flex-direction: column;
-        gap: 2rem;
         align-items: center;
         text-align: center;
-        margin-bottom: 2rem;
+        padding: 3.5rem 0 2.5rem;
+        animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @media (min-width: 768px), print {
-        .header-top {
-            display: grid;
-            grid-template-columns: 35% 65%;
-            align-items: center;
-            text-align: left;
-            gap: 2rem;
-        }
-    }
-
-    .header-photo {
-        display: flex;
-        justify-content: center;
-    }
-
-    .profile-pic-container {
-        width: 100%;
-        max-width: 320px;
-        aspect-ratio: 1/1;
+    .hero-avatar-wrap {
+        width: 96px;
+        height: 96px;
         border-radius: 50%;
-        padding: 5px;
-        background: var(--accent-gradient);
-        box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3);
+        padding: 3px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.5rem;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .profile-pic {
+    .hero-avatar-wrap:hover {
+        transform: scale(1.04) rotate(-2deg);
+    }
+
+    .hero-avatar {
         width: 100%;
         height: 100%;
-        object-fit: cover;
         border-radius: 50%;
-        border: 4px solid var(--bg);
+        object-fit: cover;
+        display: block;
     }
 
-    .name {
-        font-size: clamp(3rem, 8vw, 5rem);
-        letter-spacing: -0.02em;
-        margin-bottom: 0.5rem;
-    }
-
-    .gradient-text {
-        background: var(--accent-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .subtitle {
-        font-size: clamp(1.2rem, 3vw, 1.8rem);
+    .hero-greeting {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.96rem;
+        font-weight: 500;
         color: var(--text-secondary);
-        font-weight: 300;
+        margin-bottom: 0.65rem;
+    }
+
+    .wave {
+        display: inline-block;
+        transform-origin: 70% 70%;
+        transition: transform 0.3s ease;
+    }
+
+    .hero:hover .wave {
+        animation: waveHand 0.9s ease-in-out 1;
+    }
+
+    .hero-title {
+        font-size: clamp(2.6rem, 7vw, 4.1rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        margin-bottom: 0.85rem;
+        color: var(--text-primary);
+    }
+
+    .hero-title .serif-italic {
+        font-size: 1.08em;
+    }
+
+    .hero-role {
+        font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 1.75rem;
+    }
+
+    .hero-bio-wrap {
+        max-width: 650px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .hero-bio {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+    }
+
+    .hero-bio-strong {
+        font-size: 0.96rem;
+        color: var(--text-primary);
+        font-weight: 500;
+        line-height: 1.65;
+        padding: 0.85rem 1.15rem;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
         margin-bottom: 2rem;
     }
 
-    .contact-links {
+    .meta-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.83rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+    }
+
+    .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 1.5rem;
-        margin-bottom: 2.5rem;
-        padding: 1.5rem;
+        justify-content: center;
+        gap: 0.7rem;
     }
 
-    .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        color: var(--text-primary);
-        font-size: 1rem;
-        font-weight: 400;
-    }
-
-    .contact-item svg {
-        color: var(--accent-1);
-    }
-
-    .highlight {
-        color: var(--accent-2);
-        font-weight: 600;
-        margin-top: 0.5rem;
-        width: 100%;
-    }
-
-    .bio {
-        font-size: 1.15rem;
-        color: var(--text-secondary);
-        max-width: 900px;
-        line-height: 1.8;
-        margin-bottom: 1rem;
-    }
-
-    .bio-strong {
-        font-size: 1.15rem;
-        color: var(--text-primary);
-        font-weight: 600;
-        max-width: 900px;
-        line-height: 1.8;
-        border-left: 3px solid var(--accent-1);
-        padding-left: 1rem;
-    }
-
-    .jump-link {
-        display: inline-block;
-        margin-top: 2rem;
-        font-weight: 600;
-        font-size: 1.05rem;
-        color: var(--text-primary);
-        text-decoration: none;
-        padding: 0.8rem 1.8rem;
-        background: var(--surface);
-        box-shadow: var(--card-shadow);
-        border-radius: 30px;
-        border: 1px solid var(--border);
-        transition: all 0.3s ease;
-        align-self: flex-start;
-    }
-
-    .jump-link:hover {
-        background: rgba(59, 130, 246, 0.1);
-        color: var(--accent-1);
-        transform: translateY(3px);
-        border-color: var(--accent-1);
-    }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(14px); }
         to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes waveHand {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(18deg); }
+        50% { transform: rotate(-10deg); }
+        75% { transform: rotate(14deg); }
     }
 </style>

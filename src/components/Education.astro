@@ -7,60 +7,100 @@ const education = [
         period: "Settembre 2013 - Luglio 2018",
         title: "Cuoco / Operatore dei servizi di ristorazione",
         institution: "IPSSAR Luigi Einaudi, Lamezia Terme (IT)",
-        desc: ""
+        desc: "",
+        initials: "IP"
     },
     {
         period: "Luglio 2013",
         title: "Vacanze-studio",
         institution: "Barnet college West Block - Londra, Inghilterra",
-        desc: "Ogni giornata comprendeva quattro ore di studio della lingua inglese, visite turistiche e due ore di attività sociali."
+        desc: "Ogni giornata comprendeva quattro ore di studio della lingua inglese, visite turistiche e due ore di attività sociali.",
+        initials: "BC"
     }
 ];
 ---
 
-<div class="education-container">
-    <section>
-        <h2 data-i18n="edu.title">Formazione</h2>
-        <div class="grid">
+<div class="edu-sections">
+    <section id="formazione">
+        <div class="section-header">
+            <h2 data-i18n="edu.title">Formazione</h2>
+            <p data-i18n="edu.subtitle">Le basi del mio percorso formativo.</p>
+        </div>
+
+        <div class="edu-list">
             {education.map((item, index) => (
-                <div class="card glass">
-                    <span class="period" data-i18n={`edu.${index}.period`}>{item.period}</span>
-                    <h3 data-i18n={`edu.${index}.title`}>{item.title}</h3>
-                    <p class="inst" data-i18n={`edu.${index}.institution`}>{item.institution}</p>
-                    {item.desc && <p class="desc" data-i18n={`edu.${index}.desc`}>{item.desc}</p>}
-                </div>
+                <article class="edu-card card-surface">
+                    <div class="edu-monogram" aria-hidden="true">{item.initials}</div>
+                    <div class="edu-body">
+                        <div class="edu-top">
+                            <div>
+                                <h3 data-i18n={`edu.${index}.title`}>{item.title}</h3>
+                                <p class="edu-inst" data-i18n={`edu.${index}.institution`}>{item.institution}</p>
+                            </div>
+                            <span class="edu-period" data-i18n={`edu.${index}.period`}>{item.period}</span>
+                        </div>
+                        {item.desc && <p class="edu-desc" data-i18n={`edu.${index}.desc`}>{item.desc}</p>}
+                    </div>
+                </article>
             ))}
         </div>
     </section>
 
     <section id="certificati">
-        <h2 data-i18n="cert.sectionTitle">Certificati</h2>
-        <div class="grid">
-            {certificates.map(item => (
-                <a href={`/certificati/${item.slug}`} class="card glass clickable-card">
-                    {item.period && <span class="period" data-i18n={`cert.${item.slug}.period`}>{item.period}</span>}
-                    <h3 data-i18n={`cert.${item.slug}.title`}>{item.title}</h3>
-                    {item.desc && <p class="desc" data-i18n={`cert.${item.slug}.desc`}>{item.desc}</p>}
-                    <div class="action-hint">
-                        <span data-i18n="cert.viewAction">Vedi certificato</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </div>
-                </a>
-            ))}
+        <div class="section-header">
+            <h2 data-i18n="cert.sectionTitle">Certificati</h2>
+            <p data-i18n="cert.subtitle">Qualifiche e attestati ufficiali.</p>
+        </div>
+
+        <div class="showcase-grid">
+            {certificates.map((item) => {
+                const thumb = item.images ? item.images[0] : item.image;
+                return (
+                    <a href={`/certificati/${item.slug}`} class="showcase-card card-surface">
+                        {thumb && (
+                            <div class="showcase-thumb">
+                                <img src={thumb} alt={item.title} loading="lazy" />
+                            </div>
+                        )}
+                        <div class="showcase-content">
+                            {item.period && (
+                                <span class="showcase-period" data-i18n={`cert.${item.slug}.period`}>{item.period}</span>
+                            )}
+                            <h3 data-i18n={`cert.${item.slug}.title`}>{item.title}</h3>
+                            {item.desc && <p class="showcase-desc" data-i18n={`cert.${item.slug}.desc`}>{item.desc}</p>}
+                            <div class="showcase-action">
+                                <span data-i18n="cert.viewAction">Vedi certificato</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </div>
+                        </div>
+                    </a>
+                );
+            })}
         </div>
     </section>
 
-    <section>
-        <h2 data-i18n="course.sectionTitle">Corsi</h2>
-        <div class="grid">
-            {courses.map(item => (
-                <a href={`/corsi/${item.slug}`} class="card glass clickable-card">
-                    <span class="period" data-i18n={`course.${item.slug}.period`}>{item.period}</span>
-                    <h3 data-i18n={`course.${item.slug}.title`}>{item.title}</h3>
-                    <p class="desc" data-i18n={`course.${item.slug}.desc`}>{item.desc}</p>
-                    <div class="action-hint">
-                        <span data-i18n="course.viewAction">Vedi corso</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    <section id="corsi">
+        <div class="section-header">
+            <h2 data-i18n="course.sectionTitle">Corsi</h2>
+            <p data-i18n="course.subtitle">Formazione specialistica e aggiornamenti.</p>
+        </div>
+
+        <div class="showcase-grid courses-grid">
+            {courses.map((item) => (
+                <a href={`/corsi/${item.slug}`} class="showcase-card card-surface">
+                    {item.image && (
+                        <div class="showcase-thumb">
+                            <img src={item.image} alt={item.title} loading="lazy" />
+                        </div>
+                    )}
+                    <div class="showcase-content">
+                        <span class="showcase-period" data-i18n={`course.${item.slug}.period`}>{item.period}</span>
+                        <h3 data-i18n={`course.${item.slug}.title`}>{item.title}</h3>
+                        <p class="showcase-desc" data-i18n={`course.${item.slug}.desc`}>{item.desc}</p>
+                        <div class="showcase-action">
+                            <span data-i18n="course.viewAction">Vedi corso</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
                     </div>
                 </a>
             ))}
@@ -69,100 +109,190 @@ const education = [
 </div>
 
 <style>
-    .education-container {
+    .edu-sections {
         display: flex;
         flex-direction: column;
-        gap: 3rem;
-        margin-top: 2rem;
+        gap: 4.5rem;
     }
 
-    h2 {
-        font-size: 2rem;
-        margin-bottom: 1.5rem;
-        color: var(--accent-1);
+    .edu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
     }
 
-    .grid {
+    .edu-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.1rem;
+        padding: 1.35rem 1.45rem;
+    }
+
+    .edu-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .edu-monogram {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+    }
+
+    .edu-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .edu-top {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+        .edu-top {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+    }
+
+    .edu-card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .edu-inst {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+    }
+
+    .edu-period {
+        display: inline-block;
+        padding: 0.24rem 0.68rem;
+        border-radius: 999px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .edu-desc {
+        margin-top: 0.8rem;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .showcase-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 1.15rem;
     }
 
-    .card {
-        padding: 1.5rem;
-        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @media (min-width: 640px) {
+        .showcase-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .courses-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
     }
 
-    .period {
-        font-size: 0.85rem;
-        color: var(--accent-2);
-        font-weight: 600;
-        text-transform: uppercase;
+    .showcase-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .showcase-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .showcase-thumb {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--surface-subtle);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .showcase-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         display: block;
-        margin-bottom: 0.5rem;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    h3 {
-        font-size: 1.25rem;
-        margin-bottom: 0.5rem;
+    .showcase-card:hover .showcase-thumb img {
+        transform: scale(1.04);
+    }
+
+    .showcase-content {
+        padding: 1.2rem 1.25rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .showcase-period {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.35rem;
+    }
+
+    .showcase-content h3 {
+        font-size: 1.05rem;
+        margin-bottom: 0.45rem;
         color: var(--text-primary);
     }
 
-    .inst {
-        font-size: 0.95rem;
+    .showcase-desc {
+        font-size: 0.88rem;
         color: var(--text-secondary);
-        font-style: italic;
-        margin-bottom: 0.5rem;
+        line-height: 1.55;
+        margin-bottom: 1rem;
+        flex: 1;
     }
 
-    .desc {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.5;
-    }
-
-    /* Stili per le card cliccabili */
-    a.clickable-card {
-        display: block;
-        text-decoration: none;
-        color: inherit;
-        border-color: var(--border);
-        transition: all 0.3s ease;
-    }
-
-    a.clickable-card:hover {
-        border-color: var(--accent-1);
-        transform: translateY(-4px);
-        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
-    }
-
-    a.clickable-card h3 {
-        transition: color 0.3s ease;
-    }
-
-    a.clickable-card:hover h3 {
-        color: var(--accent-1);
-    }
-
-    .action-hint {
-        display: flex;
+    .showcase-action {
+        display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        margin-top: 1.5rem;
-        color: var(--accent-1);
+        gap: 0.35rem;
+        font-size: 0.85rem;
         font-weight: 600;
-        font-size: 0.95rem;
-        opacity: 0.7;
-        transition: opacity 0.3s ease, transform 0.3s ease;
+        color: var(--text-primary);
+        margin-top: auto;
     }
 
-    a.clickable-card:hover .action-hint {
-        opacity: 1;
-        transform: translateX(4px);
+    .showcase-action svg {
+        transition: transform 0.2s ease;
     }
 
-    @keyframes slideUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+    .showcase-card:hover .showcase-action svg {
+        transform: translate(2px, -2px);
     }
 </style>
